@@ -4,6 +4,7 @@ An app repository for [Home Assistant](https://www.home-assistant.io/). Apps
 need Home Assistant OS or a Supervised install.
 
 ## Add it to Home Assistant
+[![Add this repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fthecode%2Fhome-assistant-apps)
 
 1. Open **Settings → Apps → App store**.
 2. Open the **⋮** menu, choose **Repositories**, and add:
