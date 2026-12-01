@@ -1,0 +1,77 @@
+# The Home Assistant app. This file is edited here; a release copies the
+# folder to the app repository (see store-copy.sh), where Home Assistant
+# reads it.
+#
+# `version` is a placeholder here. The copy gets the release's own number,
+# taken from the tag, and the Supervisor pulls the image named below with
+# that number as its tag. A test build from this folder shows "dev".
+name: Berthward
+version: "0.2.0-beta.1"
+slug: berthward
+description: Chat with Claude on Discord and let it keep watch. It asks before every change and alerts you when something is wrong.
+url: https://github.com/thecode/berthward
+stage: experimental
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/thecode/berthward
+# The image starts its own init (tini).
+init: false
+startup: application
+boot: auto
+
+# The Claude session as a panel in the sidebar. Port 7683 answers the
+# Supervisor only and has no sign-in of its own.
+ingress: true
+ingress_port: 7683
+panel_icon: mdi:lighthouse-on
+panel_title: Berthward
+panel_admin: true
+
+# The same page on a port of its own, with its own sign-in. Off unless a port
+# is set here and "Web terminal on its own port" is turned on.
+ports:
+  7682/tcp: null
+
+# What `hactl` needs to look at Home Assistant: the Core API, and the
+# Supervisor API for apps, backups, updates, host and logs.
+homeassistant_api: true
+hassio_api: true
+hassio_role: manager
+
+# The app's config folder holds the workspace: CLAUDE.md, tasks and notes.
+# The Home Assistant configuration is there to read, and for `hactl edit`,
+# which changes its YAML files after the owner's approval.
+map:
+  - type: app_config
+    read_only: false
+  - type: homeassistant_config
+    read_only: false
+
+options:
+  interactive_session: true
+  resume_conversation: true
+  discord_require_mention: false
+  discord_approval_timeout: 600
+  discord_run_timeout: 60
+  panel_discord_approval: false
+  web_terminal: false
+  web_session_hours: 12
+schema:
+  discord_bot_token: password?
+  discord_allowed_users: str?
+  discord_channels: str?
+  discord_require_mention: bool
+  discord_alert_channel: str?
+  discord_approval_timeout: int(30,86400)
+  discord_run_timeout: int(1,1440)
+  discord_model: str?
+  language: str?
+  remote_control_name: str?
+  anthropic_api_key: password?
+  interactive_session: bool
+  resume_conversation: bool
+  panel_discord_approval: bool
+  web_terminal: bool
+  web_password: password?
+  web_session_hours: int(0,720)
