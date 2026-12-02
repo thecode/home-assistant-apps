@@ -1,3 +1,7 @@
+## 0.2.0-beta.2
+
+- Maintenance only, nothing changes in use.
+
 ## 0.2.0-beta.1
 
 - Home Assistant: example tasks and documentation

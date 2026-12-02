@@ -6,7 +6,7 @@
 # taken from the tag, and the Supervisor pulls the image named below with
 # that number as its tag. A test build from this folder shows "dev".
 name: Berthward
-version: "0.2.0-beta.1"
+version: "0.2.0-beta.2"
 slug: berthward
 description: Chat with Claude on Discord and let it keep watch. It asks before every change and alerts you when something is wrong.
 url: https://github.com/thecode/berthward
